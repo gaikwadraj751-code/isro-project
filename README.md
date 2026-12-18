@@ -1,33 +1,22 @@
-# ISRO AR Explorer — Chandrayaan-3 (LVM3-M4)
+# ISRO AR / VR Explorer — Chandrayaan-3 (LVM3-M4)
 
-An interactive WebXR Augmented Reality and 3D inspection web application built with **React**, **Vite**, and **Three.js** for India's **Chandrayaan-3** launch vehicle (**LVM3-M4**).
+A real-time **WebXR Augmented Reality & Virtual Reality** experience built with **React**, **Vite**, and **Three.js** for India's **Chandrayaan-3** launch vehicle (**LVM3-M4**).
 
-## Key Features
-- **WebXR `immersive-ar` Surface Placement**: Uses WebXR Hit-Test (`hit-test` + `local-floor` + `dom-overlay`) to detect real-world horizontal surfaces (floors, tables, ground) with a live cyan targeting reticle and real-time ground shadow catching.
-- **360° Walkaround, Pinch-to-Scale & Rotation**: Walk around the anchored rocket in real space, pinch with two fingers to resize from tabletop (`1:50`) up to full `1:1` real scale (`43.5 m`), swipe horizontally to rotate, or tap **Reposition** / **Reset**.
-- **Detailed LVM3-M4 3D Assembly**:
-  - **2 × S200 Solid Strap-On Boosters** (`3.2 m` diameter, 3-segment joints, canted nozzles, slanted black-tipped aerodynamic nose cones, forward/aft thrust struts).
-  - **L110 Liquid Core Stage** (`4.0 m` diameter, twin Vikas nozzles, cork thermal bands, external cable raceways).
-  - **C25 Cryogenic Upper Stage** (`4.0 m` diameter, cryogenic foam insulation, LH₂ feedlines).
-  - **5.0 m Payload Fairing** (tangent-ogive nose cone, Indian Tricolor, ISRO emblem, and `LVM3-M4 / CHANDRAYAAN-3` markings).
-- **Custom `.GLB` / `.GLTF` Support**: Built-in procedural model is honestly labeled as a dimensionally-proportioned procedural Three.js assembly. You can also load any licensed `.glb` / `.gltf` asset directly from the UI via `GLTFLoader`.
-- **Graceful Fallback & Diagnostics**: Automatically checks HTTPS context, WebXR support, and camera permissions; desktop and iOS Safari users get the full 360° interactive 3D studio and stage explorer without fake camera overlays.
+## Experience Highlights
+- **WebXR `immersive-ar` Surface Launch**:
+  - Opens the smartphone camera directly (`scene.background = null`) with WebXR Hit-Test (`hit-test`, `local-floor`, `dom-overlay`).
+  - Places the 3D LVM3-M4 rocket onto real-world horizontal floors, tables, or ground with real-time `ShadowMaterial` ground shadows, pinch-to-scale, and swipe rotation.
+  - Tap **LAUNCH** to ignite the S200 & L110 engines, generate GPU-friendly fire and billowing ground/contrail smoke particles, physically accelerate the rocket upward into the real sky, shrink naturally via 3D perspective + atmospheric haze, and follow it upward with the on-screen sky tracker.
+- **WebXR `immersive-vr` Launchpad Mode**:
+  - Supports compatible VR headsets (`immersive-vr` + `local-floor`) with a Sriharikota launchpad & atmospheric sky dome. Pull a VR controller trigger to ignite and launch the rocket from the pad.
+- **3D LVM3-M4 Model & Custom `.GLB` Support**:
+  - Dimensionally-proportioned procedural LVM3-M4 assembly (`43.5 m` height ratio, two S200 solid boosters, L110 twin-Vikas core, C25 cryogenic stage, 5.0 m tangent-ogive payload fairing, Indian Tricolor, and ISRO markings) plus optional `.glb`/`.gltf` import via `GLTFLoader`.
 
-## Local Development
+## Local Development & Build
 ```bash
 npm install
 npm run dev
-```
-
-## Production Build & Vercel Deployment
-```bash
 npm run build
-npm run preview
 ```
-Deploy directly to **Vercel** (preset: Vite, output directory: `dist`). `vercel.json` configures `Permissions-Policy` for `camera` and `xr-spatial-tracking` over HTTPS.
 
-## Testing AR on Android Chrome
-1. Open the HTTPS Vercel URL in **Google Chrome** on an ARCore-supported Android smartphone.
-2. Tap **Launch AR Experience** and grant camera permission when prompted.
-3. Point your phone at a well-lit horizontal floor or table and move slowly until the cyan ring locks onto the surface.
-4. Tap the ring (or **Place Rocket Here**) to anchor the LVM3-M4 rocket.
+Deploy directly to **Vercel** (`vite` framework preset, output directory `dist`).
